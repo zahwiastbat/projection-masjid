@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Masjid At Thohir — Harmoni Dua Simpul | Projection Mapping</title>
+  <meta name="description" content="Simulasi projection mapping interaktif Masjid At Thohir bertema Harmoni Dua Simpul: Iman dan Kemanusiaan (Hablum Minallah &amp; Hablum Minannas).">
+  <meta name="theme-color" content="#040406">
+
+  <!-- Google Fonts: Cinzel & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- GSAP 3 via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body data-act="1" data-started="false" data-playing="false">
+
+  <!-- Ambient backdrop glow tinted dynamically per babak -->
+  <div class="ambient-aura" id="ambientAura" aria-hidden="true"></div>
+
+  <!-- Subtle vignette & starfield depth -->
+  <div class="night-vignette" aria-hidden="true"></div>
+
+  <!-- Floating Ambient Dust Particles Canvas -->
+  <canvas id="particleCanvas" class="particle-canvas" aria-hidden="true"></canvas>
+
+  <!-- Main Projection Mapping Stage -->
+  <main class="stage-viewport" id="stageViewport" aria-label="Panggung Projection Mapping Masjid At Thohir">
+    <div class="projection-stage" id="projectionStage" role="button" tabindex="0" aria-label="Klik atau sentuh fasad masjid untuk lanjut ke frame berikutnya">
+
+      <!-- Permanent Master Base Layer -->
+      <img
+        src="./assets/masjid_master.png"
+        alt="Fasad Masjid At Thohir"
+        class="masjid-master"
+        id="masjidMaster"
+        draggable="false"
+        decoding="async"
+      >
+
+      <!-- Projection Light Layers Container (calibrated via transform) -->
+      <div class="frames-layer" id="framesLayer">
+        <!-- Frame images (frame_1.jpg .. frame_12.jpg, frame1_3.jpg) are mounted cleanly by app.js -->
+      </div>
+
+      <!-- Subtle alignment wireframe guide (visible only when calibration guide is toggled) -->
+      <div class="calibration-guide" id="calibrationGuide" aria-hidden="true">
+        <div class="guide-grid"></div>
+        <div class="guide-crosshair-h"></div>
+        <div class="guide-crosshair-v"></div>
+        <div class="guide-dome-dot" title="Titik Pusat Kubah (50%, 48%)"></div>
+      </div>
+
+      <!-- Dynamic Transition Light Effects (Dome Pulse Halo, Sweep Beam, Curtain Beams) -->
+      <div class="fx-layer" id="fxLayer" aria-hidden="true">
+        <div class="dome-halo" id="domeHalo"></div>
+        <div class="dome-ring" id="domeRing"></div>
+        <div class="dome-ring dome-ring-secondary" id="domeRingSecondary"></div>
+        <div class="sweep-beam-h" id="sweepBeamH"></div>
+        <div class="curtain-beam curtain-beam-left" id="curtainBeamLeft"></div>
+        <div class="curtain-beam curtain-beam-right" id="curtainBeamRight"></div>
+        <div class="ripple-container" id="rippleContainer"></div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Top Minimal Museum Header -->
+  <header class="hud-top" id="hudTop">
+    <div class="hud-brand">
+      <span class="hud-brand-mark" aria-hidden="true"></span>
+      <div class="hud-brand-text">
+        <span class="hud-brand-title">Masjid At Thohir</span>
+        <span class="hud-brand-sub">Harmoni Dua Simpul</span>
+      </div>
+    </div>
+
+    <div class="hud-status">
+      <div class="act-pill" id="actPill">
+        <span class="act-dot" id="actDot" aria-hidden="true"></span>
+        <span class="act-pill-label" id="actPillLabel">Babak I · Tawhid</span>
+      </div>
+      <span class="frame-counter" id="frameCounter">01 / 13</span>
+      <button type="button" class="icon-btn calibration-toggle" id="calibrationToggle" title="Kalibrasi Proyeksi (C)" aria-label="Buka panel kalibrasi proyeksi" aria-expanded="false" aria-controls="calibrationPanel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path>
+          <circle cx="12" cy="12" r="8" stroke-dasharray="2.5 3"></circle>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hidden Calibration Panel (Real-time Alignment) -->
+  <aside class="calibration-panel" id="calibrationPanel" aria-label="Panel Kalibrasi Proyeksi" hidden>
+    <div class="cal-header">
+      <div>
+        <h2 class="cal-title">Kalibrasi Fasad</h2>
+        <p class="cal-subtitle">Presisi layer cahaya di atas master</p>
+      </div>
+      <button type="button" class="icon-btn cal-close" id="calibrationClose" aria-label="Tutup panel kalibrasi">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M18 6L6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div class="cal-controls">
+      <label class="cal-field">
+        <div class="cal-label-row">
+          <span>Scale</span>
+          <output id="calScaleVal">1.000×</output>
+        </div>
+        <input type="range" id="calScale" min="0.85" max="1.20" step="0.002" value="1.000">
+      </label>
+
+      <label class="cal-field">
+        <div class="cal-label-row">
+          <span>Offset X</span>
+          <output id="calOffsetXVal">0.0%</output>
+        </div>
+        <input type="range" id="calOffsetX" min="-15" max="15" step="0.1" value="0">
+      </label>
+
+      <label class="cal-field">
+        <div class="cal-label-row">
+          <span>Offset Y</span>
+          <output id="calOffsetYVal">0.0%</output>
+        </div>
+        <input type="range" id="calOffsetY" min="-15" max="15" step="0.1" value="0">
+      </label>
+
+      <label class="cal-field">
+        <div class="cal-label-row">
+          <span>Siluet Master</span>
+          <output id="calMasterBrightVal">16%</output>
+        </div>
+        <input type="range" id="calMasterBright" min="0" max="60" step="1" value="16">
+      </label>
+
+      <label class="cal-toggle-row">
+        <input type="checkbox" id="calGuideToggle">
+        <span>Tampilkan garis bantu kalibrasi</span>
+      </label>
+    </div>
+
+    <div class="cal-actions">
+      <button type="button" class="cal-btn" id="calCopyBtn">Salin CSS</button>
+      <button type="button" class="cal-btn cal-btn-ghost" id="calResetBtn">Reset</button>
+    </div>
+    <p class="cal-feedback" id="calFeedback" role="status" aria-live="polite"></p>
+  </aside>
+
+  <!-- Bottom Story Narrative & Minimal Playback Controls -->
+  <footer class="hud-bottom" id="hudBottom">
+    <div class="story-caption" id="storyCaption">
+      <div class="story-meta">
+        <span class="story-act" id="storyAct">Babak I — Tawhid</span>
+        <span class="story-sep" aria-hidden="true">·</span>
+        <span class="story-transition" id="storyTransition">Fade in lambat</span>
+      </div>
+      <h1 class="story-title" id="storyTitle">Titik Pusat Kesadaran</h1>
+      <p class="story-desc" id="storyDesc">
+        Fasad Masjid At Thohir dalam keheningan gelap; siluet arsitektur mulai samar terlihat dari kegelapan malam.
+      </p>
+    </div>
+
+    <!-- 13-Segment Interactive Timeline -->
+    <div class="timeline-wrap" aria-label="Linimasa 13 Frame">
+      <div class="timeline-segments" id="timelineSegments">
+        <!-- Populated dynamically with 13 clickable segments -->
+      </div>
+    </div>
+
+    <!-- Playback Dock -->
+    <div class="controls-bar">
+      <div class="controls-group">
+        <button type="button" class="icon-btn" id="btnPrev" title="Frame Sebelumnya (←)" aria-label="Frame Sebelumnya">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="19 20 9 12 19 4 19 20"></polygon>
+            <line x1="5" y1="19" x2="5" y2="5"></line>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn icon-btn-primary" id="btnPlayPause" title="Play / Pause (Space)" aria-label="Putar atau Jeda">
+          <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <polygon points="7 4 20 12 7 20 7 4"></polygon>
+          </svg>
+          <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+            <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn" id="btnNext" title="Frame Berikutnya (→)" aria-label="Frame Berikutnya">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="5 4 15 12 5 20 5 4"></polygon>
+            <line x1="19" y1="5" x2="19" y2="19"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="controls-hint" id="controlsHint">
+        Klik fasad untuk lanjut · <kbd>Space</kbd> Jeda · <kbd>←</kbd><kbd>→</kbd> Navigasi · <kbd>F</kbd> Fullscreen
+      </div>
+
+      <div class="controls-group">
+        <span class="audio-mode-badge" id="audioModeBadge" title="Sumber Audio">Ambient</span>
+
+        <button type="button" class="icon-btn" id="btnMute" title="Mute / Unmute (M)" aria-label="Matikan atau Nyalakan Suara">
+          <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn" id="btnFullscreen" title="Fullscreen (F)" aria-label="Layar Penuh">
+          <svg class="icon-fs-enter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+          </svg>
+          <svg class="icon-fs-exit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Minimalist Opening Splash Screen -->
+  <section class="intro-overlay" id="introOverlay" aria-label="Layar Pembuka">
+    <div class="intro-card">
+      <p class="intro-eyebrow">Masjid At Thohir · Projection Mapping</p>
+      <h1 class="intro-title">Harmoni Dua Simpul</h1>
+      <p class="intro-subtitle">Iman dan Kemanusiaan — Hablum Minallah &amp; Hablum Minannas</p>
+      <div class="intro-divider" aria-hidden="true">
+        <span></span>
+        <i></i>
+        <span></span>
+      </div>
+      <p class="intro-note">
+        Sebuah perjalanan cahaya tiga babak dari keheningan menuju sintesis harmoni.
+        <br>Gunakan pelantang suara untuk pengalaman audio ambient terbaik.
+      </p>
+      <button type="button" class="start-btn" id="startBtn">
+        <span class="start-btn-glow" aria-hidden="true"></span>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <polygon points="8 5 19 12 8 19 8 5"></polygon>
+        </svg>
+        <span>Mulai Pengalaman</span>
+      </button>
+      <div class="intro-loading" id="introLoading">
+        <span id="loadingText">Memuat proyeksi cahaya…</span>
+        <div class="loading-bar"><div class="loading-bar-fill" id="loadingBarFill"></div></div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

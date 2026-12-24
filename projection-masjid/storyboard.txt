@@ -1,0 +1,73 @@
+tema: [Deskripsi Tema
+"Harmoni Dua Simpul: Iman dan Kemanusiaan (Hablum Minallah & Hablum Minannas)"
+Melalui tema ini, para seniman visual ditantang untuk menerjemahkan keseimbangan agung antara dua dimensi kehidupan: kekhusyukan spiritual kepada Sang Pencipta (Hablum Minallah) dan kehangatan persaudaraan antar manusia (Hablum Minannas).
+Masjid At Thohir berdiri bukan sekadar sebagai tempat bersujud, melainkan sebagai lentera yang merekatkan ukhuwah dan membangun harmoni umat. Kami mengundang Anda untuk merespons lekuk arsitektur fasad Masjid At Thohir dan mengubahnya menjadi kanvas cahaya yang dinamis, megah, sekaligus kontemplatif]
+
+premis: [Di tengah kehidupan yang terus bergerak, cahaya berawal dari satu titik keyakinan, tumbuh menjadi energi yang menghubungkan manusia, hingga membentuk harmoni antara hubungan manusia dengan Sang Pencipta dan sesamanya. Masjid At Thohir menjadi simbol perjalanan tersebut, tempat iman menemukan maknanya melalui kemanusiaan]
+
+sinopsis: [Cerita dimulai dari keheningan Masjid At Thohir yang diselimuti kegelapan. Sebuah titik cahaya muncul sebagai simbol kesadaran spiritual dan menjadi awal dari perjalanan iman. Cahaya tersebut perlahan menyebar, membentuk pola geometris yang mengikuti arsitektur masjid.                                                                                                                                          
+Seiring perkembangannya, pola yang awalnya kaku mulai berubah menjadi bentuk organik yang menyerupai bunga, aliran air, dan jaringan kehidupan. Perubahan ini melambangkan bagaimana iman berkembang menjadi kepedulian, persaudaraan, dan kasih sayang antarmanusia.
+Pada puncaknya, seluruh elemen visual menyatu dalam komposisi cahaya yang harmonis. Masjid At Thohir bersinar sebagai simbol keseimbangan antara Hablum Minallah dan Hablum Minannas, menghadirkan pesan bahwa iman tidak hanya tercermin dalam hubungan spiritual, tetapi juga dalam cara manusia memperlakukan sesamanya.]
+
+jenis karya: [Visual storytelling semi interaktif
+Karya ini menggunakan pendekatan storytelling dengan teknik projection mapping, yaitu menyampaikan cerita melalui transformasi visual, pencahayaan, warna, gerakan, dan musik yang mengikuti bentuk arsitektur Masjid At Thohir]
+
+storyline: [babak 1 - Tawhid Titik Pusat Kesadaran (Hablum Minallah) | Visualisasi Fasad: Fasad masjid diawali dengan keheningan visual. Sebuah titik cahaya putih terang muncul di puncak kubah, lalu memancarkan garis-garis girih (geometri Islam) tipis yang merayap turun mengisi seluruh lekuk arsitektur dengan presisi tinggi | Palet Warna: Monokrom elegan~dominasi cool white, perak, dan deep indigo | Makna & Estetika: Menggambarkan Hablum Minallah sebagai poros utama kehidupan. Segala bentuk ketundukan bermula dari satu titik keyakinan yang murni, terstruktur, khusyuk, dan megah | Fokus Adegan: Keheningan dan kesadaran spiritual yang murni | Alur Cerita: Fasad masjid awalnya gelap dan tenang. Sebuah titik cahaya tunggal muncul di puncak kubah, lalu memancarkan garis-garis geometri Islam (girih) yang presisi ke seluruh penjuru bangunan dengan palet warna monokrom (cool white & perak). Ini menyimbolkan hubungan vertikal yang khusyuk, terstruktur, dan agung kepada Sang Pencipta ]
+[babak 2 - Infitah  Mekar dan Menyebar (Hablum Minannas) | Visualisasi Fasad: Pola geometri yang kaku bertransformasi secara mulus menjadi motif organik yang dinamis~menyerupai kelopak bunga yang mekar, riak air yang berpusat dari pintu utama, atau jalinan arabesque yang mengalir ke seluruh dinding luar masjid |Makna & Estetika: Melambangkan esensi Hablum Minannas. Hubungan vertikal yang kuat dengan Sang Pencipta tidak berhenti di ruang ibadah, melainkan "mekar" menjadi energi positif, kepedulian sosial, dan kehangatan yang merangkul sesama | Fokus Adegan: Transformasi energi spiritual menjadi kepedulian sosial | Alur Cerita: Garis geometri yang kaku mulai melunak, mekar secara organik menyerupai kelopak bunga atau riak air yang menyebar dari pintu utama ke sisi bangunan. Palet warna bertransformasi menjadi hangat (amber, emerald, dan emas lembut). Ini menggambarkan bagaimana ibadah yang kuat melahirkan kehangatan, ukhuwah, dan cinta kasih antarmanusia]
+[babak 3 - Istiqamah  Selimut Kedamaian (Sintesis Harmoni) | Visualisasi Fasad:Pergerakan cahaya mereda dan melambat, berubah menjadi pendaran hangat (ambient glow) yang menyelimuti keseluruhan bangunan Masjid At Thohir secara merata. Fasad masjid seolah-olah memancarkan cahaya dari dalam dindingnya sendiri (inner luminescence) | Makna & Estetika: Menghadirkan suasana penutup yang menenangkan, ramah, dan inklusif. Masjid menjelma sebagai suaka damai yang menjadi mercusuar dan tempat berpulang bagi masyarakat di sekitarnya | Fokus Adegan: Puncak kontemplasi dan ketenangan yang abadi | Alur Cerita: Pergerakan cahaya melambat dan mereda, berubah menjadi pendaran hangat yang merata (inner luminescence) seolah masjid memancarkan cahayanya sendiri dari dalam dinding. Fasad tampil sebagai mercusuar kedamaian yang merangkul lingkungan sekitar]
+
+[BABAK I — TAWHID: TITIK PUSAT KESADARAN (HABLUM MINALLAH)]
+Fokus: Keheningan dan kesadaran spiritual yang murni
+Palet: Monokrom elegan (cool white, perak, deep indigo, transisi emas redup)
+Audio Mood: Sunyi, ambient drone lembut frekuensi rendah, gaung ruang yang tenang
+
+frame_01 | Babak 1 - Tawhid | Durasi: 5 detik | Transisi: fade in lambat
+Visual: Fasad Masjid At Thohir dalam keheningan gelap; siluet arsitektur mulai samar terlihat dari kegelapan malam.
+
+frame_02 | Babak 1 - Tawhid | Durasi: 6 detik | Transisi: cahaya merambat dari bawah ke atas (vertical reveal)
+Visual: Cahaya putih-perak dan sedikit pendar hangat mulai menerangi pilar, kubah utama, dan pintu masuk, membentuk kesan khusyuk dan kokoh.
+
+frame_03 | Babak 1 - Tawhid | Durasi: 6 detik | Transisi: pulse radial dari puncak kubah (ripple glow)
+Visual: Titik cahaya terang muncul dan memancar di pusat kubah utama, membentuk pola mandala/geometri Islam yang dikelilingi kabut cahaya (halo) lembut.
+
+frame_04 | Babak 1 - Tawhid | Durasi: 6 detik | Transisi: tirai cahaya membuka dari tengah (clip-path inset)
+Visual: Pola garis girih (geometri Islam) mulai merayap turun mengisi seluruh lekuk kubah, dinding, dan menara dengan sentuhan aksen keemasan yang presisi.
+
+frame_05 | Babak 1 - Tawhid | Durasi: 6 detik | Transisi: crossfade halus dengan glow boost
+Visual: Seluruh fasad masjid dipenuhi jalinan geometri keemasan yang hangat namun tetap khusyuk, menegaskan kemegahan hubungan vertikal kepada Sang Pencipta.
+
+frame_06 | Babak 1 - Tawhid (Jeda) | Durasi: 4 detik | Transisi: fade to dark / dimming lembut
+Visual: Cahaya meredup kembali ke siluet gelap yang tenang sebagai jeda kontemplasi sebelum memasuki babak berikutnya.
+
+
+[BABAK II — INFITAH: MEKAR DAN MENYEBAR (HABLUM MINANNAS)]
+Fokus: Transformasi energi spiritual menjadi kepedulian sosial & ukhuwah
+Palet: Hangat (amber, emas lembut, aksen merah/hijau permata hangat)
+Audio Mood: Lebih mengalir, paduan pad hangat dan perkusi ritmis halus yang menumbuhkan energi
+
+frame_07 | Babak 2 - Infitah | Durasi: 4 detik | Transisi: fade in lembut dari gelap
+Visual: Siluet masjid kembali hadir dalam keheningan awal, siap menerima transformasi cahaya baru dari pintu utama.
+
+frame_08 | Babak 2 - Infitah | Durasi: 6 detik | Transisi: tirai cahaya menyapu dari tengah ke samping
+Visual: Pola ornamen keemasan mulai mekar dan menyebar secara merata ke seluruh kubah dan menara, memancarkan aura kehangatan.
+
+frame_09 | Babak 2 - Infitah | Durasi: 7 detik | Transisi: bloom / pulse cahaya hangat bertahap
+Visual: Puncak energi Babak II; fasad menyala terang dengan motif organik dan ornamen amber-emas yang dinamis, melambangkan iman yang mekar menjadi kasih sayang dan persaudaraan.
+
+frame_10 | Babak 2 - Infitah | Durasi: 6 detik | Transisi: crossfade lembut
+Visual: Cahaya emas terang menyelimuti seluruh arsitektur masjid dengan keseimbangan detail yang agung, ramah, dan merangkul.
+
+
+[BABAK III — ISTIQAMAH: SELIMUT KEDAMAIAN (SINTESIS HARMONI)]
+Fokus: Puncak kontemplasi, keseimbangan iman & kemanusiaan, ketenangan abadi
+Palet: Harmoni biru indigo elektrik, ungu/magenta lembut, dan emas hangat (inner luminescence)
+Audio Mood: Agung namun menenangkan, chord panjang harmonis yang perlahan memudar (fade out)
+
+frame_11 | Babak 3 - Istiqamah | Durasi: 7 detik | Transisi: sapuan warna gradien (crossfade sinematik)
+Visual: Pergerakan cahaya mulai melambat dan berubah palet menjadi biru indigo dengan aksen cahaya hangat, menghadirkan keseimbangan antara kedalaman spiritual (biru) dan kehangatan manusiawi (emas/jingga).
+
+frame_12 | Babak 3 - Istiqamah | Durasi: 8 detik | Transisi: ambient glow expand
+Visual: Puncak harmoni; seluruh fasad memancarkan inner luminescence yang memadukan biru, ungu lembut, dan emas secara merata—menjadikan Masjid At Thohir sebagai mercusuar kedamaian.
+
+frame_13 | Babak 3 - Istiqamah (Penutup) | Durasi: 6 detik | Transisi: fade out tenang ke keheningan
+Visual: Cahaya perlahan mereda kembali ke siluet tenang Masjid At Thohir di bawah malam, meninggalkan kesan damai dan kontemplatif.
