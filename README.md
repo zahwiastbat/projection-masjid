@@ -37,7 +37,7 @@ An interactive web-based projection mapping experience showcasing 11 synchronize
 - Feathered edges and corner/bottom radial glows are tuned to blend the black video background seamlessly into the viewport.
 
 ## Credits
-- **Concept, UI/UX Design & Frontend Development:** [afdaismoon / Zahwi Astbat Af Idata](https://github.com/afdaismoon)
+- **Concept, UI/UX Design & Frontend Development:** [afdaismoon / Zahwi Astbat Af Idata](https://github.com/zahwiastbat)
 - **Projection Mapping Asset:** Masjid At Thohir
 - **Visual Artist:** Ahmad Mirza
 
