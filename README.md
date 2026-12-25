@@ -5,7 +5,7 @@ Interactive web-based projection mapping experience for Masjid At Thohir — bui
 
 An interactive web-based projection mapping experience showcasing 11 synchronized visual chapters mapped onto the facade of Masjid At Thohir. Built for a seamless, cinematic presentation across desktop, tablet, and mobile devices.
 
-### Live Demo
+### Link Websites
 **[Click Here to open Interactive Experience →](https://at-tohir-projection.netlify.app)**
 
 ---
